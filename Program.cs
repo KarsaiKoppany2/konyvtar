@@ -34,4 +34,19 @@ Console.WriteLine("\nOlvasási idő kalkulátor");
 Console.Write("Add meg a keresett műfajt (pl. Sci-Fi, Fantasy, Történelmi): ");
 string keresett = Console.ReadLine();
 Console.Write("Hány oldalt olvasol el egy óra alatt? ");
-if ()
+if (int.TryParse(Console.ReadLine(), out int oldalora) && oldalora > 0) 
+{
+    bool talalat = false;
+    foreach(Konyv k in konyvek) 
+    {
+        if (k.MufajEgyezik(keresett)) 
+        {
+            talalat = true;
+            Console.WriteLine($"- {k.Szerzo}: {k.Cim} ({k.Oldalszam} oldal) -> Becsült idő: {k.BecsultOlvasasiIdoPercben(oldalora)} perc");
+        }
+    }
+    if (!talalat) 
+    {
+        Console.WriteLine("Nincs ilyen műfajú könyv.");
+    }
+}
