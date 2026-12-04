@@ -29,3 +29,9 @@ int db = konyvek.Count(x => x.Mufaj == "Sci-Fi");
 Console.WriteLine($"Sci-Fi könyvek száma: {db} db");
 bool van = konyvek.Any(x => x.Oldalszam > 1000);
 Console.WriteLine($"Van 1000 oldalnál hosszabb könyv? {(van ? "Igen" : "Nem")}");
+
+Console.WriteLine("\nOlvasási idő kalkulátor");
+Console.Write("Add meg a keresett műfajt (pl. Sci-Fi, Fantasy, Történelmi): ");
+string keresett = Console.ReadLine();
+Console.Write("Hány oldalt olvasol el egy óra alatt? ");
+if ()
