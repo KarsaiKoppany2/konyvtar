@@ -16,3 +16,16 @@ if (File.Exists("konyvek.txt"))
     }
 }
 else Console.WriteLine("A könyvek.txt fájl nem található.");
+Console.WriteLine("\nKönyvtári statisztikák");
+int ossz = konyvek.Sum(x => x.KolcsonzesekSzama);
+Console.WriteLine($"Összes kölcsönzés száma: {ossz} alkalom");
+double atlag = konyvek.Average(x => x.Oldalszam);
+Console.WriteLine($"Átlagos oldalszám: {atlag:F1} oldal");
+int oldal = konyvek.Min(x => x.Oldalszam);
+Console.WriteLine($"Legrövidebb könyv oldalszáma: {oldal} oldal");
+int maxkolcsonoz = konyvek.Max(x => x.KolcsonzesekSzama);
+Console.WriteLine($"Legtöbbször kölcsönzött könyv kölcsönzésszáma: {maxkolcsonoz} alkalom");
+int db = konyvek.Count(x => x.Mufaj == "Sci-Fi");
+Console.WriteLine($"Sci-Fi könyvek száma: {db} db");
+bool van = konyvek.Any(x => x.Oldalszam > 1000);
+Console.WriteLine($"Van 1000 oldalnál hosszabb könyv? {(van ? "Igen" : "Nem")}");
